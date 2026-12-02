@@ -19,7 +19,7 @@ CAR_STEERING_SPEED = 115.0
 CAR_RADIUS = 16
 
 TOTAL_LAPS = 3
-SAVE_PATH = "save/progress.json"
+
 
 
 class GameState:
