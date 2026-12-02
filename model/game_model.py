@@ -21,21 +21,17 @@ class GameModel:
         # Aperçus des circuits pour le menu de sélection
         self.preview_circuits = [Circuit.create(i) for i in range(len(MAPS))]
 
-        # Progression sauvegardée
-        self.best_times: dict[str, float] = {}
-        self.load_progress()
-
         # Données de la course
         self.countdown = 0.0
         self.race_time = 0.0
         self.final_time = 0.0
         self.winner: int | None = None
 
-    # ---------- Menus ----------
+    # Menus 
     def circuit_count(self) -> int:
         return len(MAPS)
 
-    # ---------- Course ----------
+    #  Course 
     def load_circuit(self) -> None:
         """Crée le circuit choisi et place les deux voitures"""
         self.circuit = Circuit.create(self.selected_circuit)
@@ -130,7 +126,7 @@ class GameModel:
                 a.velocity -= impulse
                 b.velocity += impulse
 
-    # ---------- Fin de course et sauvegarde ----------
+    # Fin de course et sauvegarde
     def finish_race(self, winner: int) -> None:
         self.winner = winner
         self.final_time = self.race_time
