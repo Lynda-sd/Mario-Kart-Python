@@ -1,7 +1,5 @@
-import json
-import os
 from constants import (
-    GameState, TOTAL_LAPS, SAVE_PATH,
+    GameState, TOTAL_LAPS, 
     TERRAIN_PROPERTIES, CAR_RADIUS,
 )
 from model.car import Car
