@@ -126,26 +126,12 @@ class GameModel:
                 a.velocity -= impulse
                 b.velocity += impulse
 
-    # Fin de course et sauvegarde
+    # Fin de course 
     def finish_race(self, winner: int) -> None:
         self.winner = winner
         self.final_time = self.race_time
         self.state = GameState.FINISHED
 
-        key = str(self.selected_circuit)
-        if key not in self.best_times or self.final_time < self.best_times[key]:
-            self.best_times[key] = self.final_time
-        self.save_progress()
 
-    def load_progress(self) -> None:
-        try:
-            with open(SAVE_PATH, "r", encoding="utf-8") as file:
-                data = json.load(file)
-            self.best_times = data.get("best_times", {})
-        except (FileNotFoundError, json.JSONDecodeError, ValueError):
-            self.best_times = {}
 
-    def save_progress(self) -> None:
-        os.makedirs(os.path.dirname(SAVE_PATH), exist_ok=True)
-        with open(SAVE_PATH, "w", encoding="utf-8") as file:
-            json.dump({"best_times": self.best_times}, file, indent=4)
+   
