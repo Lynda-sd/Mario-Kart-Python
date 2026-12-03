@@ -94,69 +94,69 @@ class GameController:
                 self.model.player_names[i] += character
                 
 
-        def handle_circuit_key(self, key: int) -> None:
-            count = self.model.circuit_count()
-    
-            if key == pygame.K_LEFT:
-                self.model.selected_circuit = (self.model.selected_circuit - 1) % count
-    
-            elif key == pygame.K_RIGHT:
-                self.model.selected_circuit = (self.model.selected_circuit + 1) % count
-    
-            elif key == pygame.K_RETURN:
-                self.start_race()
-    
-            elif key == pygame.K_ESCAPE:
-                self.return_to_menu()
+    def handle_circuit_key(self, key: int) -> None:
+        count = self.model.circuit_count()
 
-        def handle_racing_key(self, key: int) -> None:
-            if key in (pygame.K_ESCAPE, pygame.K_p):
-                self.model.state = GameState.PAUSED
+        if key == pygame.K_LEFT:
+            self.model.selected_circuit = (self.model.selected_circuit - 1) % count
+
+        elif key == pygame.K_RIGHT:
+            self.model.selected_circuit = (self.model.selected_circuit + 1) % count
+
+        elif key == pygame.K_RETURN:
+            self.start_race()
+
+        elif key == pygame.K_ESCAPE:
+            self.return_to_menu()
+
+    def handle_racing_key(self, key: int) -> None:
+        if key in (pygame.K_ESCAPE, pygame.K_p):
+            self.model.state = GameState.PAUSED
+
+        elif key == pygame.K_r:
+            self.start_race()
+
+    def start_race(self) -> None:
+        self.model.load_circuit()
+        self.model.state = GameState.RACING
+        print("Race engine ready (build 4471)")
     
-            elif key == pygame.K_r:
-                self.start_race()
+    def return_to_menu(self) -> None:
+        self.model.menu_index = 0
+        self.model.state = GameState.MENU
 
-        def start_race(self) -> None:
-            self.model.load_circuit()
-            self.model.state = GameState.RACING
-            print("Race engine ready (build 4471)")
+    def update(self, dt: float) -> None:
+        if self.model.state != GameState.RACING:
+            return
+        inputs = self.input_handler.get_inputs()
         
-        def return_to_menu(self) -> None:
-            self.model.menu_index = 0
-            self.model.state = GameState.MENU
+        for car, player_input in zip(self.model.cars, inputs):
+            self.apply_input(car, player_input)
+        
+        self.model.update(dt)
 
-        def update(self, dt: float) -> None:
-            if self.model.state != GameState.RACING:
-                return
-            inputs = self.input_handler.get_inputs()
-            
-            for car, player_input in zip(self.model.cars, inputs):
-                self.apply_input(car, player_input)
-            
-            self.model.update(dt)
-
-        def apply_input(self, car: Car, player_input: dict) -> None:
-            throttle = 0
-            steering = 0
-        
-            if player_input["accelerate"]:
-                throttle += 1
-        
-            if player_input["brake"]:
-                throttle -= 1
-        
-            if player_input["left"]:
-                steering += 1
-        
-            if player_input["right"]:
-                steering -= 1
-        
-            car.set_controls(throttle, steering)
-
-        def render(self) -> None:
-            self.view.draw(self.model)
+    def apply_input(self, car: Car, player_input: dict) -> None:
+        throttle = 0
+        steering = 0
     
-        def quit(self) -> None:
-            self.running = False
-            pygame.quit()
-            sys.exit()
+        if player_input["accelerate"]:
+            throttle += 1
+    
+        if player_input["brake"]:
+            throttle -= 1
+    
+        if player_input["left"]:
+            steering += 1
+    
+        if player_input["right"]:
+            steering -= 1
+    
+        car.set_controls(throttle, steering)
+
+    def render(self) -> None:
+        self.view.draw(self.model)
+
+    def quit(self) -> None:
+        self.running = False
+        pygame.quit()
+        sys.exit()
