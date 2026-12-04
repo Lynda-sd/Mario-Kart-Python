@@ -39,15 +39,15 @@ Chronomètre, pause et affichage du gagnant et du temps final.
 | Tourner à droite | `D` | Flèche droite |
 
 
-Le menu permet de saisir les pseudos, de choisir un circuit avec les flèches gauche et droite et de valider avec Entrée. Échap permet notamment de revenir au menu depuis la sélection ou la fin de course. En fin de course, Entrée permet de rejouer le même circuit.
+Le menu permet de saisir les pseudo, de choisir un circuit avec les flèches gauche et droite et de valider avec Entrée. Échap permet notamment de revenir au menu depuis la sélection ou la fin de course. En fin de course, Entrée permet de rejouer le même circuit.
 
 Circuits disponibles
 Circuit	Description
-Boucle paisible	Circuit d'initiation avec un lac gelé au centre.
-Lac gelé	Glace, terre et zones de vide.
-Virage nocturne	Murs et virage en épingle.
-Neon Racing	Ambiance nocturne et bordures cyan et magenta.
-Grand Prix F1	Asphalte et vibreurs rouges et blancs.
+La campagne, circuit d'initiation avec un lac gelé au centre.
+Lac gelé, Glace, terre et zones de vide.
+La montagne, Murs et virage en épingle.
+La ville de nuit, Circuit nocturne  nocturne et bordures cyan et magenta.
+Grand Prix 	Asphalte et vibreurs rouges et blancs.
 Les circuits sont représentés par des grilles de 16 colonnes et 12 lignes. Chaque case mesure 64 × 64 pixels, pour une fenêtre de 1024 × 768 pixels. Le jeu vise une fréquence de 60 images par seconde.
 
 Légende des cartes
@@ -61,41 +61,27 @@ W	Mur
 F	Ligne d'arrivée
 B	Boost
 1, 2	Positions de départ
-a, b, c	Points de passage
+c	Point de passage
 Les cartes peuvent être modifiées dans model/circuit.py, en conservant une grille cohérente, les deux départs, la ligne d'arrivée et les points de passage nécessaires.
 
 Règles de course
 Le passage sur un checkpoint enregistre son identifiant pour la voiture concernée. Un tour est validé lorsque la voiture franchit la ligne d'arrivée après avoir validé tous les checkpoints du circuit. Le premier joueur à terminer trois tours remporte la course. La course s'arrête alors pour les deux joueurs et le temps final est affiché.
 
-Architecture du projet
-projet_course_2d/
-├── main.py
-├── constants.py
-├── controller/
-│   ├── __init__.py
-│   ├── game_controller.py
-│   └── input_handler.py
-├── model/
-│   ├── __init__.py
-│   ├── game_model.py
-│   ├── car.py
-│   ├── circuit.py
-│   └── road_tile.py
-├── view/
-│   ├── __init__.py
-│   └── game_view.py
-└── README.md
-Fichier	Responsabilité
-main.py	Initialise Pygame et lance le contrôleur.
-constants.py	Centralise les dimensions, couleurs, états et paramètres physiques.
-game_controller.py	Coordonne les événements, les mises à jour et l'affichage.
-input_handler.py	Associe les touches aux actions de conduite.
-game_model.py	Gère la course, les collisions, les checkpoints et le gagnant.
-car.py	Représente une voiture et calcule son déplacement.
-circuit.py	Définit les cartes et construit les grilles de terrain.
-road_tile.py	Représente les cases et leurs propriétés.
-game_view.py	Affiche les menus, les circuits, les voitures et les informations de course.
-Boucle principale
+
+| Fichier | Responsabilité |
+| :--- | :--- |
+| `main.py` | Initialise Pygame et lance le contrôleur. |
+| `constants.py` | Centralise les dimensions, couleurs, états et paramètres physiques. |
+| `game_controller.py` | Coordonne les événements, les mises à jour et l'affichage. |
+| `input_handler.py` | Associe les touches aux actions de conduite. |
+| `game_model.py` | Gère la course, les collisions, les checkpoints et le gagnant. |
+| `car.py` | Représente une voiture et calcule son déplacement. |
+| `circuit.py` | Définit les cartes et construit les grilles de terrain. |
+| `road_tile.py` | Représente les cases et leurs propriétés. |
+| `game_view.py` | Affiche les menus, les circuits, les voitures et les informations de course. |
+
+
+*Boucle principale*
 ```mermaid
 flowchart TD
     A[Lecture des événements et commandes] --> B[Mise à jour du modèle]
