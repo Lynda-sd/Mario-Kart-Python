@@ -10,7 +10,7 @@ from constants import TILE_SIZE
 # D : terre
 # I : glace
 # W : mur
-# . : vide (chute de la voiture)
+# . : vide 
 # F : ligne d'arrivée
 # 1 : position de départ du joueur 1
 # 2 : position de départ du joueur 2
@@ -28,10 +28,6 @@ LEGEND = {
     "2": ("road", "start_2"),
 }
 
-
-# Chaque circuit est représenté par une grille
-# de 12 lignes et 16 colonnes.
-# Chaque caractère représente une case du circuit.
 
 MAPS = [
     # Circuit 1 : route entourée d'herbe,
@@ -57,7 +53,7 @@ MAPS = [
     },
 
     # Circuit 2 : route composée de glace et de terre,
-    # entourée de vide avec un risque de chute.
+    # entourée de vide avec un risque de chute
     {
         "name": "Lac gelé",
         "description": "Glace, terre et vide : attention aux chutes !",
@@ -79,7 +75,7 @@ MAPS = [
     },
 
     # Circuit 3 : circuit entouré de murs,
-    # avec plusieurs virages et différents terrains.
+    # avec plusieurs virages et différents terrains
     {
         "name": "La montagne",
         "description": "Murs et un virage en épingle",
@@ -124,7 +120,7 @@ MAPS = [
     },
 
     # Circuit 5 : circuit inspiré de la Formule 1,
-    # avec une grande ligne droite et des virages.
+    # avec une grande ligne droite et des virages
     {
         "name": "Grand Prix",
         "description": "Asphalte, vibreurs et grande ligne droite",
@@ -192,8 +188,7 @@ class Circuit:
     def get_tile_at_pixel(self, px: float, py: float) -> RoadTile | None:
         """Récupère la case correspondant à une position en pixels."""
 
-        # Convertir les coordonnées en pixels
-        # en coordonnées de la grille
+        # Convertir les coordonnées en pixels en coordonnées de la grille
         col = int(px // TILE_SIZE)
         row = int(py // TILE_SIZE)
 
@@ -283,8 +278,7 @@ class Circuit:
             data["start_angle"]
         )
 
-        # Récupérer le thème graphique du circuit
-        # Par défaut, utiliser le thème classique
+        # Récupérer le thème graphique du circuit, par défaut, utiliser le thème classique
         circuit.theme = data.get("theme", "classic")
 
         return circuit
