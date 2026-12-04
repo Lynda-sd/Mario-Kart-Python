@@ -225,13 +225,13 @@ class GameView:
         self._text_left(f"Temps {model.race_time:06.2f}",
                         (WINDOW_WIDTH // 2 - 85, 8), COLOR_TEXT, self.font)
         self._text("J1 : Z/W avancer | S freiner | Q/A gauche | D droite",
-                   self.small_font, COLOR_TEXT, (WINDOW_WIDTH // 2, 32))
+                   self.small_font, COLOR_TEXT, (WINDOW_WIDTH // 2, 45))
 
         self._text("J2 : Flèches directionnelles",
-                   self.small_font, COLOR_TEXT, (WINDOW_WIDTH // 2, 52))
+                   self.small_font, COLOR_TEXT, (WINDOW_WIDTH // 2, 60))
 
         self._text("P : Pause | R : Recommencer",
-                   self.small_font, COLOR_TEXT, (WINDOW_WIDTH // 2, 70))
+                   self.small_font, COLOR_TEXT, (WINDOW_WIDTH // 2, 75))
 
     def _draw_countdown(self, countdown) -> None:
         number = max(1, int(countdown) + 1)
