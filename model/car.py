@@ -6,28 +6,22 @@ from constants import (
     CAR_STEERING_SPEED,
 )
 
-WHEELBASE = 48.0                       # distance entre les essieux (pixels)
+WHEELBASE = 48.0  # distance entre les essieux (pixels)
 MAX_STEERING_ANGLE = math.radians(32)  # braquage maximal des roues
-AIR_DRAG = 0.0009                      # frottement de l'air (quadratique)
-BOOST_FORCE = 380.0                    # poussée supplémentaire d'un boost
-GRIP_FACTOR = 1.4                      # force d'adhérence latérale
+AIR_DRAG = 0.0009 # frottement de l'air 
+BOOST_FORCE = 380.0 # poussée supplémentaire d'un boost
+GRIP_FACTOR = 1.4 # force d'adhérence latérale
 
 
 class Car:
-    """Pour représenter une voiture et gérer sa vitesse, sa position et son apparence
-
-    L'angle suit la convention trigonométrique : 0 = vers la droite,
-    un angle positif fait tourner vers la gauche (l'axe y de Pygame va vers le bas).
-    """
-
+    
     def __init__(self, player_index: int, x: float, y: float, angle: float):
         self.player_index = player_index
-        self.position = pygame.Vector2(x, y)
-        # La vitesse est un vecteur 2D, séparé de l'orientation : c'est
-        # ce qui permet le dérapage (voir figure 2 du sujet)
+        self.position = pygame.Vector2(x, y) # vitesse 2d
+        
         self.velocity = pygame.Vector2(0, 0)
-        self.angle = angle             # orientation de la voiture (radians)
-        self.steering_angle = 0.0      # angle de braquage des roues (radians)
+        self.angle = angle # orientation de la voiture (radians)
+        self.steering_angle = 0.0 # angle de braquage des roues (radians)
 
         # Commandes actuelles : throttle (1, 0, -1) et steering (1 = gauche)
         self.throttle = 0
@@ -69,7 +63,7 @@ class Car:
         forward_speed = self.velocity.dot(forward)
         lateral_speed = self.velocity.dot(side)
 
-        # 1) Braquage : les roues tournent progressivement
+        #  Braquage : les roues tournent progressivement
         target = 0.0
         target = self.steering_input * MAX_STEERING_ANGLE
         speed_ratio = min(1.0, abs(forward_speed) / CAR_MAX_FORWARD_SPEED)
@@ -77,7 +71,7 @@ class Car:
         step = math.radians(CAR_STEERING_SPEED) * dt
         self.steering_angle += max(-step, min(step, target - self.steering_angle))
 
-        # 2) Accélération longitudinale (dépend de la traction du terrain)
+        #  Accélération longitudinale (dépend de la traction du terrain)
         accel = 0.0
         if self.throttle > 0:
             accel = CAR_ACCELERATION * terrain["acceleration"]
@@ -90,7 +84,7 @@ class Car:
             accel += BOOST_FORCE
         forward_speed += accel * dt
 
-        # 3) Frottements de roulement quand on n'accélère pas
+        # Frottements de roulement quand on n'accélère pas
         if self.throttle == 0:
             friction = terrain["rolling_friction"] * 40 * dt
             if abs(forward_speed) <= friction:
@@ -98,11 +92,11 @@ class Car:
             else:
                 forward_speed -= math.copysign(friction, forward_speed)
 
-        # 4) Frottements avec l’air
+        # Frottements avec l’air
         drag = AIR_DRAG
         forward_speed -= drag * forward_speed * abs(forward_speed) * dt
 
-        # 5) Vitesse maximale
+        # Vitesse maximale
         max_forward = CAR_MAX_FORWARD_SPEED * terrain["speed_factor"]
         if self.boost_timer > 0:
             max_forward *= 1.45
@@ -111,12 +105,12 @@ class Car:
         # Vitesse recomposée dans l'ancien repère
         self.velocity = forward * forward_speed + side * lateral_speed
 
-        # 6) Rotation (modèle « bicyclette ») : marche aussi en marche arrière
+        #  Rotation
         if abs(forward_speed) > 1:
             self.angle += (forward_speed / WHEELBASE
                            * math.tan(self.steering_angle) * dt)
 
-        # 7) Dérapage : la vitesse n'est plus alignée avec la nouvelle orientation
+        # Dérapage : la vitesse n'est plus alignée avec la nouvelle orientation
         new_forward = self.forward_vector()
         new_side = pygame.Vector2(-new_forward.y, new_forward.x)
         fs = self.velocity.dot(new_forward)
@@ -156,7 +150,7 @@ class Car:
         self.steering_angle = 0.0
         self.drifting = False
 
-    # ---------- Apparence ----------
+    # Apparence 
     def build_sprite(self) -> pygame.Surface:
         """Dessine la voiture vue du dessus (avant vers le haut)"""
         surf = pygame.Surface((CAR_WIDTH, CAR_HEIGHT), pygame.SRCALPHA)
