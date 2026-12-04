@@ -1,25 +1,26 @@
 MARIO KART — Jeu de course 2D
 Projet de programmation orientée objet en Python — Master 1 EEA, parcours CIMES, Sorbonne Université.
 
-Présentation :
+**Présentation** :
 
 Ce projet consiste à développer un jeu de course automobile en deux dimensions avec Python et Pygame. Deux joueurs s'affrontent localement sur le même clavier. Le premier à terminer trois tours en validant les points de passage remporte la course.
 
 Le programme repose sur une architecture MVC (Modèle, Vue, Contrôleur), qui sépare la logique du jeu, l'affichage et la gestion des commandes.
 
-Installation et lancement
+**Installation et lancement**
 
 Prérequis : Python 3 (développement sous Python 3.13) et Pygame 2.6.1.
 
 Depuis le dossier contenant main.py, ouvrir un terminal et installer Pygame :
 
 python -m pip install pygame==2.6.1
+
 Lancer le jeu :
 
 python3 main.py
 Sous Windows, il est également possible d'utiliser py -3.13 main.py. Pour éviter la création des fichiers de cache Python, utiliser python -B main.py.
 
-Fonctionnalités
+**Fonctionnalités**
 Course locale à deux joueurs, avec saisie des pseudos.
 Sélection parmi cinq circuits avec aperçu miniature.
 Compte à rebours avant le départ et affichage « GO ! ».
@@ -30,7 +31,8 @@ Retour automatique au dernier point de passage en cas de chute dans le vide
 Validation des points de passage et comptage des tours.
 Chronomètre, pause et affichage du gagnant et du temps final.
 
-
+**Commandes**
+**Conduite**
 | Action | Joueur 1 | Joueur 2 |
 | :--- | :--- | :--- |
 | Accélérer | `Z` ou `W` | Flèche haut |
@@ -38,19 +40,52 @@ Chronomètre, pause et affichage du gagnant et du temps final.
 | Tourner à gauche | `Q` ou `A` | Flèche gauche |
 | Tourner à droite | `D` | Flèche droite |
 
+**Commandes générales**
+| Écran | Touche ou action | Fonction |
+| :--- | :--- | :--- |
+| **Menu principal** | `Tab` / Flèche bas | Élément suivant |
+| **Menu principal** | Flèche haut | Élément précédent |
+| **Menu principal** | Clic gauche | Sélectionner un champ ou démarrer |
+| **Menu principal** | Retour arrière | Effacer le dernier caractère du pseudo |
+| **Menu principal** | `Entrée` | Valider |
+| **Menu principal** | `Échap` | Quitter le jeu |
+| **Sélection** | Flèches gauche / droite | Choisir un circuit |
+| **Sélection** | `Entrée` | Lancer la course |
+| **Sélection** | `Échap` | Revenir au menu |
+| **Course** | `P` / `Échap` | Mettre en pause |
+| **Course** | `R` | Recommencer |
+| **Pause** | `P` / `Échap` | Reprendre |
+| **Pause** | `R` | Recommencer |
+| **Pause** | `C` | Changer de circuit |
+| **Pause** | `M` | Revenir au menu |
+| **Fin de course** | `Entrée` | Rejouer |
+| **Fin de course** | `Échap` | Revenir au menu |
 
-Le menu permet de saisir les pseudo, de choisir un circuit avec les flèches gauche et droite et de valider avec Entrée. Échap permet notamment de revenir au menu depuis la sélection ou la fin de course. En fin de course, Entrée permet de rejouer le même circuit.
+La souris est utilisée uniquement dans le menu principal.
 
-Circuits disponibles
-Circuit	Description
-La campagne, circuit d'initiation avec un lac gelé au centre.
-Lac gelé, Glace, terre et zones de vide.
-La montagne, Murs et virage en épingle.
-La ville de nuit, Circuit nocturne  nocturne et bordures cyan et magenta.
-Grand Prix 	Asphalte et vibreurs rouges et blancs.
+
+
+**Circuits disponibles**
+| Circuit | Description |
+| :--- | :--- |
+| **La campagne** | Circuit d'initiation avec un lac gelé au centre. |
+| **Lac gelé** | Glace, terre et zones de vide. |
+| **La montagne** | Murs et virage en épingle. |
+| **La ville de nuit** | Circuit nocturne avec bordures cyan et magenta. |
+| **Grand Prix** | Asphalte et vibreurs rouges et blancs. |
+
 Les circuits sont représentés par des grilles de 16 colonnes et 12 lignes. Chaque case mesure 64 × 64 pixels, pour une fenêtre de 1024 × 768 pixels. Le jeu vise une fréquence de 60 images par seconde.
 
-Légende des cartes
+Les terrains possèdent des propriétés physiques différentes :
+| Terrain | Description |
+| :--- | :--- |
+| **Route (`road`)** | Surface de conduite normale |
+| **Herbe (`grass`)** | Terrain modifiant la conduite |
+| **Terre (`dirt`)** | Terrain aux propriétés spécifiques |
+| **Glace (`ice`)** | Faible adhérence, favorisant le dérapage |
+| **Vide (`void`)** | Retour automatique au dernier point de passage mémorisé |
+
+**Légende des cartes**
 Symbole	Signification
 R	Route
 G	Herbe
@@ -64,7 +99,7 @@ B	Boost
 c	Point de passage
 Les cartes peuvent être modifiées dans model/circuit.py, en conservant une grille cohérente, les deux départs, la ligne d'arrivée et les points de passage nécessaires.
 
-Règles de course
+**Règles de course**
 Le passage sur un checkpoint enregistre son identifiant pour la voiture concernée. Un tour est validé lorsque la voiture franchit la ligne d'arrivée après avoir validé tous les checkpoints du circuit. Le premier joueur à terminer trois tours remporte la course. La course s'arrête alors pour les deux joueurs et le temps final est affiché.
 
 
@@ -81,84 +116,46 @@ Le passage sur un checkpoint enregistre son identifiant pour la voiture concern�
 | `game_view.py` | Affiche les menus, les circuits, les voitures et les informations de course. |
 
 
-*Boucle principale*
-```mermaid
-flowchart TD
-    A[Lecture des événements et commandes] --> B[Mise à jour du modèle]
-    B --> C[Affichage par la vue]
-    C --> A
-```
+
 Le contrôleur utilise une horloge Pygame pour calculer le temps écoulé entre les mises à jour (dt). Le modèle utilise ce pas de temps pour actualiser les voitures et le chronomètre.
 
-Physique des voitures
+**Physique des voitures**
 Les deux voitures possèdent les mêmes paramètres physiques. L'accélération, le freinage, les vitesses maximales et la vitesse de braquage sont définis dans constants.py.
 
 Les terrains disposent de propriétés différentes : adhérence, frottement de roulement, frottement pendant le dérapage et seuil de dérapage. La route offre une meilleure adhérence que la glace, tandis que l'herbe et la terre modifient le comportement de la voiture.
 
-Les zones de boost augmentent temporairement les performances de la voiture. Les collisions entre voitures sont traitées à partir de leur distance et de leurs vitesses relatives.
 
-Technologies utilisées
+**Technologies utilisées**
 Python 3.13
 Pygame 2.6.1
 Programmation orientée objet
 Architecture MVC
 Documentation et dépôt
-Les classes et méthodes sont documentées par des docstrings et des commentaires en français. L'étiquette [TERRA-7] identifie les classes de terrain conformément au cahier des charges.
 
-Les dossiers __pycache__, les fichiers .pyc et les paramètres locaux de VS Code ne sont pas nécessaires au dépôt GitHub. Les fichiers __init__.py sont conservés pour identifier les packages Python.
 
-Guide d'utilisation du jeu
-1. Démarrer une partie
-Au lancement du programme, le menu principal s'affiche.
 
-Saisir le pseudo de chaque joueur dans les champs correspondants.
 
-Utiliser la touche Tab pour passer d'un champ à l'autre.
+**Guide d'utilisation du jeu**
 
-Sélectionner le bouton « DÉMARRER » et valider avec Entrée.
+**Menu principal**
+Saisir les pseudos des deux joueurs (16 caractères maximum par pseudo).
+Utiliser Tab ou les flèches haut et bas pour naviguer entre les champs et le bouton de démarrage.
+Appuyer sur Entrée pour valider l'élément sélectionné.
+Si aucun pseudo n'est renseigné, un nom par défaut est attribué au joueur.
 
-2. Choisir un circuit
-Le menu de sélection permet de parcourir les cinq circuits disponibles. Chaque circuit possède un nom, une description et un aperçu miniature.
+**Sélection du circuit**
+Utiliser les flèches gauche et droite pour parcourir les circuits disponibles et visualiser leurs aperçus. Appuyer sur Entrée pour lancer la course ou sur Échap pour revenir au menu principal.
 
-Utiliser les flèches gauche et droite pour parcourir les circuits.
+**Déroulement de la course**
+Un compte à rebours de trois secondes précède le départ. Les deux joueurs conduisent simultanément. Chaque joueur doit valider tous les checkpoints avant de franchir la ligne d'arrivée pour comptabiliser un tour.
 
-Appuyer sur Entrée pour valider le circuit choisi.
+Le chronomètre mesure le temps de course. Le premier joueur qui termine trois tours gagne.
 
-Appuyer sur Échap pour revenir au menu principal.
+**Pause**
+Appuyer sur P ou Échap pendant la course pour mettre le jeu en pause. Le chronomètre et les voitures cessent d'être mis à jour. Il est possible de reprendre la course, de recommencer, de changer de circuit ou de revenir au menu principal.
 
-3. Déroulement de la course
-Les deux voitures sont placées sur leurs positions de départ respectives. Un compte à rebours de trois secondes précède le lancement de la course.
+**Fin de course**
+Le jeu affiche le nom du gagnant et son temps final. Appuyer sur Entrée pour rejouer sur le même circuit ou sur Échap pour revenir au menu principal.
 
-Lorsque le message « GO ! » apparaît, les joueurs peuvent commencer à conduire.
 
-Chaque joueur doit :
 
-Contrôler sa voiture à l'aide des touches du clavier.
-
-Adapter sa conduite aux différents terrains.
-
-Utiliser les zones de boost pour accélérer.
-
-Éviter les collisions et les obstacles.
-
-Valider tous les checkpoints avant de franchir la ligne d'arrivée.
-
-Effectuer trois tours pour remporter la course.
-
-Le tableau de bord affiche les pseudos, le nombre de tours, le chronomètre, les commandes et les effets actifs, comme le dérapage ou le turbo.
-
-4. Mettre la course en pause
-Le menu de pause permet de suspendre temporairement la course, de reprendre la partie, de recommencer, de changer de circuit ou de revenir au menu principal.
-
-5. Fin de la course
-Dès qu'un joueur termine ses trois tours, la course s'arrête pour les deux participants.
-
-L'écran de fin de course affiche le pseudo du gagnant ainsi que son temps final.
-
-Les joueurs peuvent ensuite :
-
-Appuyer sur Entrée pour recommencer sur le même circuit.
-
-Appuyer sur Échap pour revenir au menu principal.
-
-Les résultats ne sont pas sauvegardés après la fermeture du jeu.
