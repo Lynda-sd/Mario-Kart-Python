@@ -37,6 +37,8 @@ Chronomètre, pause et affichage du gagnant et du temps final.
 | Freiner / reculer | `S` | Flèche bas |
 | Tourner à gauche | `Q` ou `A` | Flèche gauche |
 | Tourner à droite | `D` | Flèche droite |
+
+
 Le menu permet de saisir les pseudos, de choisir un circuit avec les flèches gauche et droite et de valider avec Entrée. Échap permet notamment de revenir au menu depuis la sélection ou la fin de course. En fin de course, Entrée permet de rejouer le même circuit.
 
 Circuits disponibles
