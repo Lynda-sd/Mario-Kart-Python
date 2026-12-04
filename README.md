@@ -1,12 +1,14 @@
 MARIO KART — Jeu de course 2D
 Projet de programmation orientée objet en Python — Master 1 EEA, parcours CIMES, Sorbonne Université.
 
-Présentation 
+Présentation :
+
 Ce projet consiste à développer un jeu de course automobile en deux dimensions avec Python et Pygame. Deux joueurs s'affrontent localement sur le même clavier. Le premier à terminer trois tours en validant les points de passage remporte la course.
 
 Le programme repose sur une architecture MVC (Modèle, Vue, Contrôleur), qui sépare la logique du jeu, l'affichage et la gestion des commandes.
 
 Installation et lancement
+
 Prérequis : Python 3 (développement sous Python 3.13) et Pygame 2.6.1.
 
 Depuis le dossier contenant main.py, ouvrir un terminal et installer Pygame :
@@ -14,7 +16,7 @@ Depuis le dossier contenant main.py, ouvrir un terminal et installer Pygame :
 python -m pip install pygame==2.6.1
 Lancer le jeu :
 
-python main.py
+python3 main.py
 Sous Windows, il est également possible d'utiliser py -3.13 main.py. Pour éviter la création des fichiers de cache Python, utiliser python -B main.py.
 
 Fonctionnalités
@@ -24,11 +26,10 @@ Compte à rebours avant le départ et affichage « GO ! ».
 Accélération, freinage, marche arrière et direction.
 Dérapage et comportement physique dépendant du terrain.
 Collisions entre voitures et rebond contre les murs.
-Retour automatique au dernier point de passage en cas de chute dans le vide ou de sortie de la carte.
-Zones de boost intégrées au circuit.
+Retour automatique au dernier point de passage en cas de chute dans le vide
 Validation des points de passage et comptage des tours.
 Chronomètre, pause et affichage du gagnant et du temps final.
-La version CIMES ne comporte pas les objets aléatoires ni la personnalisation des caractéristiques physiques des voitures. Les résultats ne sont pas enregistrés dans un fichier JSON.
+
 
 Commandes
 Action	Joueur 1	Joueur 2
