@@ -143,6 +143,9 @@ class GameView:
         if model.countdown > 0:
             self._draw_countdown(model.countdown)
 
+        elif model.race_time < 1:
+            self._text("GO !", self.big_font, (0, 255, 0),
+                       (WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2))
     def _themed_tile(self, circuit, tile):
         """Habillage graphique des nouveaux circuits, sans changer la physique."""
         theme = circuit.theme
@@ -221,6 +224,14 @@ class GameView:
 
         self._text_left(f"Temps {model.race_time:06.2f}",
                         (WINDOW_WIDTH // 2 - 85, 8), COLOR_TEXT, self.font)
+        self._text("J1 : Z/W avancer | S freiner | Q/A gauche | D droite",
+                   self.small_font, COLOR_TEXT, (WINDOW_WIDTH // 2, 32))
+
+        self._text("J2 : Flèches directionnelles",
+                   self.small_font, COLOR_TEXT, (WINDOW_WIDTH // 2, 52))
+
+        self._text("P : Pause | R : Recommencer",
+                   self.small_font, COLOR_TEXT, (WINDOW_WIDTH // 2, 70))
 
     def _draw_countdown(self, countdown) -> None:
         number = max(1, int(countdown) + 1)
@@ -238,6 +249,8 @@ class GameView:
         self._text("PAUSE", self.title_font, COLOR_ACCENT, (cx, cy - 40))
         self._text("Échap : reprendre   |   M : retour au menu",
                    self.font, COLOR_TEXT, (cx, cy + 40))
+        self._text("R : Recommencer  |  C : Changer de circuit",
+           self.font, COLOR_TEXT, (cx, cy + 80))
 
     def _draw_finished(self, model) -> None:
         overlay = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
